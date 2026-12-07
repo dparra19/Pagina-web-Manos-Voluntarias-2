@@ -1,6 +1,6 @@
 # Manos Voluntarias · Propuesta de página web
 
-Sitio estático (HTML + CSS, sin dependencias ni build). **Mantén todos los archivos en la misma carpeta.**
+Sitio estático (HTML + CSS, sin dependencias ni build).
 
 ## Páginas
 - `index.html`: inicio
