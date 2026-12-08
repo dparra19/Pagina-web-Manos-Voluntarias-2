@@ -11,10 +11,8 @@ Sitio estático (HTML + CSS, sin dependencias ni build). **Mantén todos los arc
 - `styles.css`: estilos compartidos
 - `logo-manos-voluntarias.png` y `logo-webempresa.png`: logotipos (en la misma carpeta que las páginas)
 
-## Publicar en GitHub Pages
-1. Crea un repositorio y sube todos los archivos a la raíz.
-2. **Settings → Pages**: *Deploy from a branch*, rama `main`, carpeta `/ (root)`.
-3. Estará en `https://TU-USUARIO.github.io/NOMBRE-REPO/`.
+
+Estará en `https://dparra19/Pagina-web-Manos-Voluntarias-2/`.
 
 ## Pendiente de confirmar (en amarillo en la web)
 - Horario y teléfono del Centro Logístico.
@@ -23,6 +21,3 @@ Sitio estático (HTML + CSS, sin dependencias ni build). **Mantén todos los arc
 
 ## Diseño
 Paleta verde petróleo y ámbar, tipografías Archivo y Public Sans. Los formularios y páginas legales enlazan a manosvoluntarias.org.
-
-## Colaboradores
-Bloque "Con la colaboración de" en el pie de todas las páginas. ElevenLabs aparece de momento como texto: falta su logotipo (sustituir el enlace `.wordmark` por una imagen).
