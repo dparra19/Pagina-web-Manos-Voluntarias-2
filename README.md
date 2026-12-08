@@ -12,7 +12,7 @@ Sitio estático (HTML + CSS, sin dependencias ni build). **Mantén todos los arc
 - `logo-manos-voluntarias.png` y `logo-webempresa.png`: logotipos (en la misma carpeta que las páginas)
 
 
-Estará en `https://dparra19/Pagina-web-Manos-Voluntarias-2/`.
+Estará en `https://dparra19.github.io/Pagina-web-Manos-Voluntarias-2/`.
 
 ## Pendiente de confirmar (en amarillo en la web)
 - Horario y teléfono del Centro Logístico.
