@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividades · Manos Voluntarias</title>
+<meta name="description" content="Noticias, fotos y vídeos de las actividades de Manos Voluntarias: mercadillos, reparto de material y ayuda ante catástrofes.">
+<link rel="icon" type="image/png" href="logo-manos-voluntarias.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="marca" href="index.html"><img src="logo-manos-voluntarias.png" alt="Manos Voluntarias" width="545" height="455"></a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="que-hacemos.html">Qué hacemos</a><a href="actividades.html" aria-current="page">Actividades</a><a href="donar.html">Dona</a><a href="catastrofes.html">Catástrofes</a><a href="participa.html">Participa</a></nav></div></header>
+<main>
+<section class="pagina"><div class="wrap">
+<h1>Actividades</h1>
+<p>Lo que hemos hecho gracias a voluntarios, socios y donantes.</p>
+<div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+<div class="noticias" id="noticias" aria-live="polite"></div>
+<noscript><p>Activa JavaScript para ver las actividades.</p></noscript>
+</div></section>
+</main>
+<script src="actividades.js"></script>
+<script>
+(function(){
+const COL={"Mercadillo":"var(--amarillo)","Reparto de material":"var(--verde)","Catástrofes":"var(--rojo)"};
+const lista=(typeof ACTIVIDADES!=="undefined"?ACTIVIDADES:[]).slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const cont=document.getElementById("noticias"),fil=document.getElementById("filtros");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function pinta(tipo){
+  cont.textContent="";
+  lista.filter(a=>!tipo||a.tipo===tipo).forEach((a,i)=>{
+    const n=el("article","noticia");n.style.setProperty("--c",COL[a.tipo]||"var(--azul)");
+    const meta=el("p","meta");
+    meta.appendChild(el("span","tag",a.tipo||"Otras"));
+    meta.appendChild(el("time","",new Date(a.fecha+"T00:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})));
+    if(i===0&&!tipo)meta.appendChild(el("span","ultima","Lo último"));
+    n.appendChild(meta);n.appendChild(el("h2","",a.titulo));n.appendChild(el("p","",a.texto));
+    if(a.fotos&&a.fotos.length){const g=el("div","galeria");a.fotos.forEach(f=>{const l=el("a");l.href=f;l.target="_blank";l.rel="noopener";const im=el("img");im.src=f;im.alt=a.titulo;im.loading="lazy";l.appendChild(im);g.appendChild(l)});n.appendChild(g)}
+    if(a.video){const y=a.video.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+      if(y){const w=el("div","video");const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/"+y[1];f.title="Vídeo: "+a.titulo;f.loading="lazy";f.allowFullscreen=true;w.appendChild(f);n.appendChild(w)}
+      else{const b=el("a","btn fondo","Ver vídeo");b.href=a.video;b.target="_blank";b.rel="noopener";n.appendChild(b)}}
+    cont.appendChild(n)});
+  if(!cont.children.length)cont.appendChild(el("p","","Aún no hay actividades de este tipo."));
+}
+const tipos=[...new Set(lista.map(a=>a.tipo||"Otras"))];
+["Todas"].concat(tipos).forEach((t,i)=>{const b=el("button","chip"+(i?"":" activo"),t);b.type="button";
+  b.onclick=()=>{fil.querySelectorAll(".chip").forEach(x=>x.classList.remove("activo"));b.classList.add("activo");pinta(i?t:"")};fil.appendChild(b)});
+pinta("");
+})();
+</script>
+<section class="colabora"><div class="wrap">
+<p>Con la colaboración de</p>
+<div class="logos">
+<a href="https://www.webempresa.com/" rel="noopener"><img src="logo-webempresa.png" alt="Webempresa, hosting" width="544" height="143"></a>
+<a class="wordmark" href="https://elevenlabs.io/" rel="noopener">ElevenLabs</a>
+</div>
+<p class="gracias">Gracias a su apoyo, parte de los costes de esta web quedan cubiertos y más recursos llegan a quien los necesita.</p>
+</div></section>
+<footer class="pie"><div class="wrap">
+<p>© 2026 Manos Voluntarias · Catarroja, Valencia</p>
+<ul>
+<li><a href="https://www.manosvoluntarias.org/transparencia/">Transparencia</a></li>
+<li><a href="https://www.manosvoluntarias.org/contacto/">Contacto</a></li>
+<li><a href="https://www.manosvoluntarias.org/politica-privacidad/">Política de privacidad</a></li>
+<li><a href="https://www.instagram.com/manosvoluntariasvlc/">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@manosvoluntarias">TikTok</a></li>
+<li><a href="https://www.youtube.com/@manosvoluntariasvlc">YouTube</a></li>
+</ul></div></footer>
+</body>
+</html>
